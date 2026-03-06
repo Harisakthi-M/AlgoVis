@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Algorithm Visualizer</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="logo">
+                <i class="fa-solid fa-layer-group"></i> AlgoVis
+            </div>
+            <ul class="nav-links">
+                <li class="nav-header">Sorting</li>
+                <li class="nav-item active" data-algo="bubbleSort">
+                    <i class="fa-solid fa-arrow-up-right-dots"></i> Bubble Sort
+                </li>
+                <li class="nav-item" data-algo="selectionSort">
+                    <i class="fa-solid fa-check-double"></i> Selection Sort
+                </li>
+                <li class="nav-item" data-algo="insertionSort">
+                    <i class="fa-solid fa-arrow-down-short-wide"></i> Insertion Sort
+                </li>
+                <li class="nav-item" data-algo="mergeSort">
+                    <i class="fa-solid fa-code-merge"></i> Merge Sort
+                </li>
+                <li class="nav-item" data-algo="quickSort">
+                    <i class="fa-solid fa-bolt"></i> Quick Sort
+                </li>
+                <li class="nav-item" data-algo="heapSort">
+                    <i class="fa-solid fa-sitemap"></i> Heap Sort
+                </li>
+                <li class="nav-item" data-algo="shellSort">
+                    <i class="fa-solid fa-layer-group"></i> Shell Sort
+                </li>
+                <li class="nav-header">Searching</li>
+                <li class="nav-item" data-algo="linearSearch">
+                    <i class="fa-solid fa-magnifying-glass"></i> Linear Search
+                </li>
+                <li class="nav-item" data-algo="binarySearch">
+                    <i class="fa-solid fa-code-branch"></i> Binary Search
+                </li>
+                <li class="nav-item" data-algo="jumpSearch">
+                    <i class="fa-solid fa-forward-step"></i> Jump Search
+                </li>
+                <li class="nav-item" data-algo="exponentialSearch">
+                    <i class="fa-solid fa-rocket"></i> Exponential Search
+                </li>
+                <li class="nav-header">Graph Algorithms</li>
+                <li class="nav-item" data-algo="bfs">
+                    <i class="fa-solid fa-diagram-project"></i> Breadth First Search (BFS)
+                </li>
+                <li class="nav-item" data-algo="dfs">
+                    <i class="fa-solid fa-share-nodes"></i> Depth First Search (DFS)
+                </li>
+                <li class="nav-item" data-algo="dijkstra">
+                    <i class="fa-solid fa-route"></i> Dijkstra's Algorithm
+                </li>
+                <li class="nav-item" data-algo="astar">
+                    <i class="fa-solid fa-map-location-dot"></i> A* Search Algorithm
+                </li>
+
+                <li class="nav-item" data-algo="prim">
+                    <i class="fa-solid fa-network-wired"></i> Prim's MST
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="content-grid">
+                <!-- Visualization Section -->
+                <section class="card visualization-card">
+                    <div class="stats-container">
+                        <div class="stat-item">
+                            <span id="stat-label-1" class="stat-label">Comp:</span>
+                            <span id="comp-count" class="stat-value">0</span>
+                        </div>
+                        <div class="stat-item" id="stat-item-2">
+                            <span id="stat-label-2" class="stat-label">Swap:</span>
+                            <span id="swap-count" class="stat-value">0</span>
+                        </div>
+                    </div>
+
+                    <div class="viz-wrapper">
+                        <div id="visualizer-container" class="visualizer-container">
+                            <!-- Bars generated here -->
+                        </div>
+                        <div id="ds-visualizer" class="ds-visualizer">
+                            <!-- Auxiliary DS shown here -->
+                        </div>
+                    </div>
+
+                    <div class="controls">
+                        <button id="generate-btn" class="btn secondary"><i class="fa-solid fa-shuffle"></i></button>
+
+                        <div class="slider-container">
+                            <i class="fa-solid fa-gauge-high"></i>
+                            <input type="range" id="speed" min="1" max="100" value="50" style="width: 80px">
+                        </div>
+
+                        <div class="input-group">
+                            <input type="text" id="custom-input" placeholder="10, 5..." class="custom-input">
+                            <button id="custom-btn" class="btn secondary">Go</button>
+                        </div>
+
+                        <button id="sound-btn" class="btn secondary"><i class="fa-solid fa-volume-xmark"></i></button>
+
+                        <div style="flex-grow:1"></div> <!-- Spacer -->
+
+                        <div class="input-group" id="search-container" style="display: none;">
+                            <input type="number" id="search-input" placeholder="Search target..." class="custom-input"
+                                style="width: 120px;">
+                        </div>
+
+                        <button id="start-btn" class="btn primary"><i class="fa-solid fa-play"></i> Start</button>
+                        <button id="step-btn" class="btn info" disabled><i class="fa-solid fa-forward-step"></i>
+                            Step</button>
+                        <button id="pause-btn" class="btn warning" disabled><i class="fa-solid fa-pause"></i></button>
+                    </div>
+
+                    <div id="status-text" class="status-text">Ready to start...</div>
+                </section>
+
+                <!-- Explanation Section -->
+                <section class="card explanation-card">
+                    <h2 id="algo-title">Bubble Sort</h2>
+                    <p id="algo-desc">Bubble Sort is the simplest sorting algorithm that works by repeatedly swapping
+                        the adjacent elements if they are in wrong order.</p>
+
+                    <div class="complexity">
+                        <div class="complexity-item">
+                            <span class="label">Time</span>
+                            <span class="value" id="time-complexity">O(n²)</span>
+                        </div>
+                        <div class="complexity-item">
+                            <span class="label">Space</span>
+                            <span class="value" id="space-complexity">O(1)</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Code Section -->
+                <section class="card code-card">
+                    <h2>Implementation</h2>
+                    <div id="code-container" class="code-container"></div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Interactive Cursor Glow -->
+    <div class="cursor-glow"></div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

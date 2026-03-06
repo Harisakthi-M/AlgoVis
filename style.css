@@ -1,0 +1,730 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap');
+
+:root {
+    --bg-main: #020617;
+    /* Slate 950 */
+    --glass-panel: rgba(15, 23, 42, 0.6);
+    --glass-border: rgba(148, 163, 184, 0.1);
+    --glass-highlight: rgba(255, 255, 255, 0.05);
+
+    --primary: #6366f1;
+    /* Indigo */
+    --primary-glow: rgba(99, 102, 241, 0.4);
+    --accent: #06b6d4;
+    /* Cyan */
+    --accent-glow: rgba(6, 182, 212, 0.4);
+
+    --success: #10b981;
+    --processing: #f59e0b;
+    --error: #ef4444;
+
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+
+    --font-ui: 'Outfit', sans-serif;
+    --font-code: 'Fira Code', monospace;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    font-family: var(--font-ui);
+    height: 100vh;
+    overflow: hidden;
+    /* Subtle background mesh/gradient */
+    background-image:
+        radial-gradient(circle at 10% 20%, rgba(99, 102, 241, 0.15) 0%, transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(6, 182, 212, 0.15) 0%, transparent 40%);
+}
+
+/* --- Layout --- */
+.app-container {
+    display: flex;
+    height: 100vh;
+    padding: 20px;
+    gap: 20px;
+}
+
+/* Floating Sidebar */
+.sidebar {
+    width: 280px;
+    background: var(--glass-panel);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.3);
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #fff 0%, #cbd5e1 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 3rem;
+    padding-left: 10px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo i {
+    color: #6366f1;
+    /* Fallback for icon color */
+    -webkit-text-fill-color: initial;
+    filter: drop-shadow(0 0 8px var(--primary-glow));
+}
+
+.nav-links {
+    list-style: none;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    overflow-y: auto;
+    /* Enable scrolling */
+    padding-right: 5px;
+    /* Space for scrollbar */
+}
+
+.nav-header {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    letter-spacing: 1.5px;
+    margin: 1.5rem 0 0.5rem 10px;
+    font-weight: 700;
+    opacity: 0.6;
+}
+
+.nav-item {
+    padding: 12px 20px;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    border: 1px solid transparent;
+}
+
+.nav-item:hover {
+    background: var(--glass-highlight);
+    color: var(--text-main);
+    transform: translateX(4px);
+}
+
+.nav-item.active {
+    background: rgba(99, 102, 241, 0.15);
+    color: var(--text-main);
+    border: 1px solid rgba(99, 102, 241, 0.3);
+    box-shadow: 0 0 15px var(--primary-glow);
+}
+
+.nav-item i {
+    width: 20px;
+    text-align: center;
+}
+
+/* --- Main Content --- */
+.main-content {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    /* Scroll inside cards instead */
+    border-radius: 24px;
+    position: relative;
+    gap: 20px;
+}
+
+header {
+    margin-bottom: 0;
+    /* Header is now part of the top content flow or removed? 
+       Let's keep it minimal floating on top or integrated.
+       For this unique UI, let's keep it simple.
+    */
+    display: none;
+    /* Hide standard header, we have sidebar logo */
+}
+
+/* Grid System */
+.content-grid {
+    display: grid;
+    grid-template-columns: 2.5fr 1fr;
+    grid-template-rows: auto 1fr;
+    gap: 20px;
+    height: 100%;
+}
+
+/* Cards as Glass Panes */
+.card {
+    background: var(--glass-panel);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    padding: 25px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.card:hover {
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+.card h2 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-main);
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    opacity: 0.9;
+}
+
+/* Visualizer Specifics */
+.visualization-card {
+    grid-column: 1 / 2;
+    grid-row: 1 / -1;
+    /* Full height */
+    position: relative;
+}
+
+.viz-wrapper {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    background: rgba(0, 0, 0, 0.2);
+    /* Interior depth */
+    border-radius: 16px;
+    border: 1px solid var(--glass-border);
+    position: relative;
+    overflow: hidden;
+    margin-top: 15px;
+}
+
+.visualizer-container {
+    flex-grow: 1;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 40px 20px 0;
+    gap: 6px;
+    min-height: 200px;
+}
+
+/* Auxiliary Data Structure View (Queue, Stack, PQ) */
+.ds-visualizer {
+    display: none;
+    align-items: center;
+    padding: 15px 20px;
+    gap: 8px;
+    background: rgba(0, 0, 0, 0.3);
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    min-height: 70px;
+    overflow-x: auto;
+}
+
+.ds-visualizer::-webkit-scrollbar {
+    height: 6px;
+}
+
+.ds-label {
+    font-weight: 600;
+    color: var(--text-dim);
+    margin-right: 15px;
+    white-space: nowrap;
+}
+
+.ds-item {
+    min-width: 40px;
+    height: 40px;
+    padding: 0 10px;
+    background: rgba(99, 102, 241, 0.15);
+    border: 1px solid var(--primary);
+    border-radius: 6px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--text-main);
+    font-weight: 600;
+    font-family: 'Fira Code', monospace;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.ds-item.push {
+    animation: dsPopIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.ds-item.pop {
+    animation: dsPopOut 0.3s ease forwards;
+    border-color: #ef4444;
+    background: rgba(239, 68, 68, 0.15);
+}
+
+@keyframes dsPopIn {
+    0% {
+        transform: scale(0.5) translateY(10px);
+        opacity: 0;
+    }
+
+    100% {
+        transform: scale(1) translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes dsPopOut {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(0.5) translateY(-10px);
+        opacity: 0;
+    }
+}
+
+/* Bars with Neon Flow */
+/* Bars with Neon Flow */
+.bar {
+    width: 24px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 8px 8px 0 0;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: none;
+    position: relative;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Base highlight overlay only for active states */
+.bar::after {
+    display: none;
+}
+
+/* Active Highlight (e.g., pivot or current selection) */
+.bar.selected,
+.bar.active {
+    background: linear-gradient(to top, var(--primary), var(--accent));
+    box-shadow: 0 0 15px var(--primary-glow);
+    border: none;
+}
+
+.bar.selected::after,
+.bar.active::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.2), transparent);
+    border-radius: inherit;
+    display: block;
+}
+
+.bar.comparing {
+    background: var(--processing);
+    box-shadow: 0 0 15px var(--processing);
+    border: none;
+}
+
+.bar.swapping {
+    background: var(--error);
+    box-shadow: 0 0 20px var(--error);
+    border: none;
+}
+
+
+.bar.sorted {
+    background: var(--success);
+    box-shadow: 0 0 15px var(--success);
+}
+
+/* Stats Floating Badge */
+.stats-container {
+    position: absolute;
+    top: 25px;
+    left: 25px;
+    display: flex;
+    gap: 15px;
+    z-index: 10;
+}
+
+.stat-item {
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid var(--glass-border);
+    padding: 8px 12px;
+    border-radius: 10px;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    backdrop-filter: blur(4px);
+}
+
+.stat-value {
+    color: var(--accent);
+    font-family: var(--font-code);
+    font-weight: 700;
+    margin-left: 6px;
+}
+
+/* Controls - Floating Dock Style */
+.controls {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    padding: 15px;
+    background: rgba(0, 0, 0, 0.3);
+    border-top: 1px solid var(--glass-border);
+    flex-wrap: wrap;
+    position: relative;
+    /* Ensure stacking context */
+    z-index: 50;
+    /* Bring to front */
+}
+
+.btn {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--glass-border);
+    color: var(--text-main);
+    padding: 10px 18px;
+    border-radius: 12px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-ui);
+}
+
+.btn:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.btn.primary {
+    background: var(--primary);
+    box-shadow: 0 0 15px var(--primary-glow);
+    border: none;
+}
+
+.btn.primary:hover:not(:disabled) {
+    background: #4f46e5;
+    box-shadow: 0 0 25px var(--primary-glow);
+}
+
+.btn.info {
+    background: rgba(59, 130, 246, 0.2);
+    color: #60a5fa;
+    border-color: rgba(59, 130, 246, 0.4);
+}
+
+.btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none !important;
+}
+
+/* Inputs */
+.input-group,
+.slider-container {
+    background: rgba(0, 0, 0, 0.2);
+    padding: 8px 12px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid var(--glass-border);
+}
+
+.custom-input {
+    background: transparent;
+    border: none;
+    color: var(--text-main);
+    width: 100px;
+    font-family: var(--font-code);
+    font-size: 0.9rem;
+    outline: none;
+}
+
+.custom-input::placeholder {
+    color: rgba(255, 255, 255, 0.2);
+}
+
+/* Secondary Column */
+.explanation-card {
+    grid-row: 1 / 2;
+    grid-column: 2 / 3;
+}
+
+.code-card {
+    grid-row: 2 / 3;
+    grid-column: 2 / 3;
+    display: flex;
+    flex-direction: column;
+}
+
+.complexity {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-top: 10px;
+}
+
+.complexity-item {
+    background: rgba(255, 255, 255, 0.03);
+    padding: 10px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.complexity-item .label {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+}
+
+.complexity-item .value {
+    font-family: var(--font-code);
+    color: var(--accent);
+    font-size: 1.1rem;
+    text-shadow: 0 0 10px var(--accent-glow);
+}
+
+/* Algorithm Text */
+#algo-desc {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+/* Code Terminal */
+.code-container {
+    flex-grow: 1;
+    background: #0f172a;
+    /* Solid dark specifically for code contrast */
+    border-radius: 16px;
+    padding: 15px;
+    overflow-y: auto;
+    font-family: var(--font-code);
+    font-size: 0.8rem;
+    color: #94a3b8;
+    position: relative;
+    border: 1px solid #1e293b;
+}
+
+.code-line {
+    padding: 4px 8px;
+    border-left: 2px solid transparent;
+}
+
+.code-line.active {
+    background: rgba(99, 102, 241, 0.1);
+    color: var(--text-main);
+    border-left-color: var(--primary);
+    text-shadow: 0 0 5px var(--primary-glow);
+}
+
+.status-text {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    text-align: center;
+    padding: 10px;
+    font-family: var(--font-code);
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    pointer-events: none;
+    /* Crucial for clicks passing through */
+    z-index: 10;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+    border-radius: 0 0 24px 24px;
+}
+
+/* Scrollbars */
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* Responsive */
+@media (max-width: 1100px) {
+    .content-grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto auto;
+    }
+
+    .visualization-card {
+        grid-column: 1 / -1;
+        height: 500px;
+    }
+
+    .explanation-card,
+    .code-card {
+        grid-column: 1 / -1;
+    }
+
+    .sidebar {
+        width: 80px;
+        padding: 20px 10px;
+    }
+
+    .nav-header,
+    .logo span,
+    .nav-item span {
+        display: none;
+    }
+
+    .logo,
+    .nav-item {
+        justify-content: center;
+        padding-left: 0;
+    }
+
+    .logo {
+        margin-bottom: 20px;
+    }
+}
+
+/* Graph Visualization */
+.node.selected-edit {
+    border-color: var(--accent);
+    box-shadow: 0 0 15px var(--accent), inset 0 0 10px var(--accent-glow);
+    transform: scale(1.15);
+    z-index: 20;
+}
+
+.node {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    /* Glass orb */
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    position: absolute;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--text-main);
+    font-weight: 700;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+    z-index: 5;
+    transition: all 0.3s ease;
+    font-family: var(--font-code);
+}
+
+.node.active {
+    background: var(--processing);
+    box-shadow: 0 0 20px var(--processing);
+    border-color: #fff;
+    transform: scale(1.1);
+}
+
+.node.start-node {
+    border: 2px solid var(--success);
+    box-shadow: inset 0 0 10px var(--success), 0 0 15px rgba(16, 185, 129, 0.4);
+}
+
+.node.target-node {
+    border: 2px solid var(--error);
+    box-shadow: inset 0 0 10px var(--error), 0 0 15px rgba(239, 68, 68, 0.4);
+}
+
+.node.visited {
+    background: var(--success);
+    box-shadow: 0 0 15px var(--success);
+    border-color: var(--success);
+}
+
+.node.current {
+    background: var(--accent);
+    box-shadow: 0 0 20px var(--accent-glow);
+    z-index: 10;
+}
+
+/* SVG Overlay for Edges */
+.graph-svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+line {
+    stroke: rgba(255, 255, 255, 0.1);
+    stroke-width: 2;
+    transition: stroke 0.3s, stroke-width 0.3s;
+}
+
+line.traversed {
+    stroke: var(--success);
+    stroke-width: 3;
+    opacity: 0.8;
+}
+
+.visualizer-container.graph-mode {
+    display: block;
+    /* Reset flexbox for absolute positioning */
+    position: relative;
+    overflow: hidden;
+}
+
+/* Cursor Glow Effect */
+.cursor-glow {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(99, 102, 241, 0.1) 0%, transparent 60%);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 0;
+    will-change: transform;
+}
+
+/* Ensure foreground has stacking context over z-index 0 */
+.app-container {
+    position: relative;
+    z-index: 10;
+}
